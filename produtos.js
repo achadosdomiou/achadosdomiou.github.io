@@ -1,0 +1,69 @@
+// Achados do Miou — dados da vitrine. Editar só aqui.
+// link_shopee / link_ml: link de AFILIADO (com sub-ID). Vazio = botão "em breve".
+// preco: "R$ 49,90" do dia (anotar a data em "conferido"). img: arquivo em img/ (foto real do anúncio).
+window.ATUALIZADO = "08/12/2026";
+
+window.GRUPOS = [
+  { id: "agua",      nome: "Água",        emoji: "💧" },
+  { id: "pelo",      nome: "Pelo",        emoji: "🧶" },
+  { id: "areia",     nome: "Areia",       emoji: "🪣" },
+  { id: "arranhar",  nome: "Arranhar",    emoji: "🐾" },
+  { id: "brincar",   nome: "Brincar",     emoji: "🧸" },
+];
+
+window.PRODUTOS = [
+  {
+    id: "fonte", grupo: "agua", destaque: true,
+    titulo: "Fonte bebedouro bivolt 1,2 L",
+    beneficio: "Muito gato prefere beber água que se mexe",
+    pra_quem: "Pra quem tem gato que ignora o potinho",
+    preco: "a partir de R$ 29,90", conferido: "08/12", img: "fonte.jpg", video: "",
+    link_shopee: "https://s.shopee.com.br/7Kz9zD4shl", link_ml: ""
+  },
+  {
+    id: "rolo", grupo: "pelo",
+    titulo: "Removedores de pelo: escova, luva e rolo",
+    beneficio: "Tira o pelo do sofá numa passada",
+    pra_quem: "Pra quem acha pelo até na roupa de sair",
+    preco: "a partir de R$ 7,99", conferido: "08/12", img: "rolo.jpg", video: "",
+    link_shopee: "https://s.shopee.com.br/6q2tOKARgz", link_ml: ""
+  },
+  {
+    id: "escova", grupo: "pelo",
+    titulo: "Escova a vapor para gatos",
+    beneficio: "Solta o pelo morto sem drama",
+    pra_quem: "Pra gato que solta pelo o ano inteiro",
+    preco: "a partir de R$ 24,90", conferido: "08/12", img: "escova.jpg", video: "",
+    link_shopee: "https://s.shopee.com.br/8VB7NQy4p3", link_ml: ""
+  },
+  {
+    id: "caixa", grupo: "areia",
+    titulo: "Caixa de areia com tampa + tapete coletor",
+    beneficio: "Menos areia espalhada pela casa",
+    pra_quem: "Pra quem encontra areia até na sala",
+    preco: "a partir de R$ 34,79", conferido: "08/12", img: "caixa.jpg", video: "",
+    link_shopee: "https://s.shopee.com.br/9zzvA44OiO", link_ml: ""
+  },
+  {
+    id: "arranhador", grupo: "arranhar",
+    titulo: "Torre arranhador 1,80 m com prateleiras",
+    beneficio: "Arranha aqui, e não no seu sofá",
+    pra_quem: "Pra gato que já escolheu o sofá (e mora em apê)",
+    preco: "a partir de R$ 192,00", conferido: "08/12", img: "arranhador.jpg", video: "",
+    link_shopee: "https://s.shopee.com.br/7VIaBcoDk0", link_ml: ""
+  },
+  {
+    id: "bola", grupo: "brincar",
+    titulo: "Bolinha com sensor de movimento e rabinho",
+    beneficio: "Ela foge sozinha e o gato caça",
+    pra_quem: "Pra gato que fica sozinho de dia",
+    preco: "a partir de R$ 18,98", conferido: "08/12", img: "bola.jpg", video: "",
+    link_shopee: "https://s.shopee.com.br/8fUXZmae0F", link_ml: ""
+  },
+];
+
+window.REDES = [
+  { nome: "TikTok",    url: "https://www.tiktok.com/@mioubr" },
+  { nome: "Instagram", url: "https://www.instagram.com/mioubr" },
+  { nome: "YouTube",   url: "https://www.youtube.com/@mioubr" },
+];
