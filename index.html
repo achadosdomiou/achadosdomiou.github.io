@@ -253,10 +253,18 @@ function esteira() {
   // roda sozinho; para quando a pessoa mexe
   let parado = 0;
   const espera = () => { parado = Date.now() + 7000; };
-  ["pointerdown", "wheel", "touchstart", "keydown"].forEach(ev => e.addEventListener(ev, espera, { passive: true }));
+  ["pointerdown", "touchstart", "keydown"].forEach(ev => e.addEventListener(ev, espera, { passive: true }));
   e.parentElement.addEventListener("mouseenter", () => parado = Infinity);
   e.parentElement.addEventListener("mouseleave", () => parado = Date.now() + 1500);
   setInterval(() => { if (Date.now() > parado && !document.hidden) vai(1); }, 3200);
+  // rodinha do mouse rola pro lado (solta a pagina quando chega na ponta)
+  e.addEventListener("wheel", ev => {
+    if (Math.abs(ev.deltaX) > Math.abs(ev.deltaY)) return;
+    const max = e.scrollWidth - e.clientWidth;
+    if ((ev.deltaY > 0 && e.scrollLeft >= max - 4) || (ev.deltaY < 0 && e.scrollLeft <= 4)) return;
+    ev.preventDefault(); espera();
+    if (!e._rodando) { e._rodando = true; vai(ev.deltaY > 0 ? 1 : -1); setTimeout(() => e._rodando = false, 350); }
+  }, { passive: false });
   // arrastar com o mouse no computador
   let x0 = null, s0 = 0, moveu = false;
   e.addEventListener("mousedown", ev => { x0 = ev.pageX; s0 = e.scrollLeft; moveu = false; });
