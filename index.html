@@ -78,11 +78,17 @@ footer img{width:34px;opacity:.85;margin-bottom:6px}
 @keyframes mancha{to{transform:scale(1.15) translateX(-4%)}}
 .vidro .titulo{position:relative;font:700 15px Fredoka,system-ui;margin:0 18px 12px;display:flex;align-items:center;gap:8px}
 .vidro .titulo b{background:var(--preto);color:#fff;border-radius:999px;padding:3px 10px;font-size:12px;letter-spacing:.04em}
-.pista{position:relative;overflow:hidden;padding:4px 0 8px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
-.esteira{position:relative;display:flex;gap:14px;width:max-content;animation:rola var(--t,40s) linear infinite}
-.pista:hover .esteira,.pista:focus-within .esteira{animation-play-state:paused}
-@keyframes rola{to{transform:translateX(calc(-50% - 7px))}}
-.lamina{flex:none;width:200px;text-decoration:none;color:var(--preto);border-radius:22px;padding:10px;
+.pista{position:relative;padding:0 18px}
+.esteira{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 14px)/2);gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none;padding:4px 2px 10px;cursor:grab;overscroll-behavior-x:contain}
+.esteira::-webkit-scrollbar{display:none}
+.esteira.arrasta{cursor:grabbing;scroll-snap-type:none;scroll-behavior:auto}
+.esteira.arrasta .lamina{pointer-events:none}
+.seta{position:absolute;top:42%;z-index:2;width:42px;height:42px;border-radius:50%;border:1px solid rgba(255,255,255,.8);cursor:pointer;font:700 22px Fredoka,system-ui;color:var(--preto);background:rgba(255,255,255,.7);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:0 6px 16px rgba(60,40,10,.18);display:none}
+.seta.e{left:4px}.seta.d{right:4px}
+.pontos{position:relative;display:flex;justify-content:center;gap:6px;margin-top:4px}
+.pontos i{width:7px;height:7px;border-radius:9px;background:rgba(11,11,11,.25);transition:all .25s}
+.pontos i.on{width:20px;background:var(--preto)}
+.lamina{scroll-snap-align:start;min-width:0;text-decoration:none;color:var(--preto);border-radius:22px;padding:10px;
   background:linear-gradient(140deg,rgba(255,255,255,.62),rgba(255,255,255,.22));
   border:1px solid rgba(255,255,255,.75);box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 10px 28px rgba(60,40,10,.16);
   -webkit-backdrop-filter:blur(14px) saturate(1.4);backdrop-filter:blur(14px) saturate(1.4);position:relative;overflow:hidden;transition:transform .2s}
@@ -95,11 +101,13 @@ footer img{width:34px;opacity:.85;margin-bottom:6px}
 .lamina h3{font:700 15px/1.15 Fredoka,system-ui;margin:9px 4px 4px;min-height:35px}
 .lamina .pr{display:flex;align-items:center;justify-content:space-between;margin:0 4px 2px;font:700 15px Fredoka,system-ui}
 .lamina .pr span{font:700 12px Fredoka,system-ui;background:var(--laranja);color:#fff;border-radius:999px;padding:4px 10px}
-@media (prefers-reduced-motion:reduce){.esteira,.lamina::after,.vidro::before{animation:none}.vidro{overflow-x:auto}}
+@media (prefers-reduced-motion:reduce){.lamina::after,.vidro::before{animation:none}.esteira{scroll-behavior:auto}}
 @media (min-width:700px){
   .vidro{margin:6px 0 22px;border-radius:28px}
   .vidro .titulo{margin:0 24px 14px;font-size:17px}
-  .lamina{width:230px}
+  .pista{padding:0 24px}
+  .esteira{grid-auto-columns:calc((100% - 28px)/3)}
+  .seta{display:block}
 }
 
 /* computador e tablet */
@@ -131,6 +139,7 @@ footer img{width:34px;opacity:.85;margin-bottom:6px}
   .redes a{margin:0}
 }
 @media (min-width:1000px){
+  .esteira{grid-auto-columns:calc((100% - 42px)/4)}
   .lista{grid-template-columns:repeat(3,minmax(0,1fr))}
   header h1{font-size:72px}
   header .miou{width:220px}
@@ -150,7 +159,8 @@ footer img{width:34px;opacity:.85;margin-bottom:6px}
 
   <section class="vidro" aria-label="Achados em destaque">
     <div class="titulo"><b>AGORA</b> os achados que a gataria aprovou 👀</div>
-    <div class="pista"><div class="esteira" id="esteira"></div></div>
+    <div class="pista"><button class="seta e" aria-label="Anterior">‹</button><div class="esteira" id="esteira"></div><button class="seta d" aria-label="Próximo">›</button></div>
+    <div class="pontos" id="pontos"></div>
   </section>
 
   <div class="aviso">🐾 Links de afiliado: posso ganhar comissão se você comprar, sem custo extra pra você. Preço muda todo dia: confira na loja.</div>
@@ -218,13 +228,48 @@ document.getElementById("atual").textContent = ATUALIZADO;
 function esteira() {
   const ps = PRODUTOS.filter(p => p.link_shopee || p.link_ml);
   const curto = t => t.replace(/^a partir de /, "");
-  const um = ps.map(p => `<a class="lamina" href="${p.link_shopee || p.link_ml}" target="_blank" rel="sponsored noopener">
-      <div class="ft">${p.img ? `<img src="img/${p.img}" alt="${p.titulo}">` : G[p.grupo].emoji}</div>
+  const e = document.getElementById("esteira");
+  e.innerHTML = ps.map(p => `<a class="lamina" href="${p.link_shopee || p.link_ml}" target="_blank" rel="sponsored noopener" draggable="false">
+      <div class="ft">${p.img ? `<img src="img/${p.img}" alt="${p.titulo}" draggable="false">` : G[p.grupo].emoji}</div>
       <h3>${p.beneficio}</h3>
       <div class="pr">${p.preco ? curto(p.preco) : ""}<span>Ver ›</span></div></a>`).join("");
-  const e = document.getElementById("esteira");
-  e.innerHTML = um + um.replace(/<a /g, '<a tabindex="-1" aria-hidden="true" ');
-  e.style.setProperty("--t", Math.max(20, ps.length * 6) + "s");
+  const passo = () => e.querySelector(".lamina").offsetWidth + 14;
+  const vai = d => {
+    const fim = e.scrollLeft + e.clientWidth >= e.scrollWidth - 4;
+    if (d > 0 && fim) e.scrollTo({ left: 0 });
+    else if (d < 0 && e.scrollLeft <= 4) e.scrollTo({ left: e.scrollWidth });
+    else e.scrollBy({ left: d * passo() });
+  };
+  document.querySelector(".seta.e").onclick = () => { vai(-1); espera(); };
+  document.querySelector(".seta.d").onclick = () => { vai(1); espera(); };
+  // pontinhos
+  const pts = document.getElementById("pontos");
+  const marca = () => {
+    const n = Math.max(1, Math.round((e.scrollWidth - e.clientWidth) / passo()) + 1);
+    const k = Math.round(e.scrollLeft / passo());
+    pts.innerHTML = Array.from({ length: n }, (_, x) => `<i class="${x === k ? "on" : ""}"></i>`).join("");
+  };
+  e.addEventListener("scroll", () => requestAnimationFrame(marca)); window.addEventListener("resize", marca); marca();
+  // roda sozinho; para quando a pessoa mexe
+  let parado = 0;
+  const espera = () => { parado = Date.now() + 7000; };
+  ["pointerdown", "wheel", "touchstart", "keydown"].forEach(ev => e.addEventListener(ev, espera, { passive: true }));
+  e.parentElement.addEventListener("mouseenter", () => parado = Infinity);
+  e.parentElement.addEventListener("mouseleave", () => parado = Date.now() + 1500);
+  setInterval(() => { if (Date.now() > parado && !document.hidden) vai(1); }, 3200);
+  // arrastar com o mouse no computador
+  let x0 = null, s0 = 0, moveu = false;
+  e.addEventListener("mousedown", ev => { x0 = ev.pageX; s0 = e.scrollLeft; moveu = false; });
+  addEventListener("mousemove", ev => {
+    if (x0 === null) return;
+    if (Math.abs(ev.pageX - x0) > 5) { moveu = true; e.classList.add("arrasta"); }
+    if (moveu) e.scrollLeft = s0 - (ev.pageX - x0);
+  });
+  addEventListener("mouseup", () => {
+    if (x0 === null) return; x0 = null;
+    if (moveu) { e.classList.remove("arrasta"); const k = Math.round(e.scrollLeft / passo()); e.scrollTo({ left: k * passo() }); }
+  });
+  e.addEventListener("click", ev => { if (moveu) { ev.preventDefault(); moveu = false; } }, true);
 }
 esteira();
 render();
