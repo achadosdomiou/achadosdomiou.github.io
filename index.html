@@ -129,7 +129,7 @@ body{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/20
   .painel .nav i.on{width:16px;background:var(--preto)}
   .painel.miou{text-align:center;padding-top:6px}
   .painel.miou img{width:92px;margin:-34px auto 2px;display:block;filter:drop-shadow(0 6px 8px rgba(0,0,0,.15))}
-  .painel.miou p{min-height:0;font-size:13.5px}
+  .painel.miou p{min-height:0;font-size:13.5px;transition:opacity .35s}
   .video{display:block;text-decoration:none;color:var(--preto)}
   .video .cp{position:relative;border-radius:14px;overflow:hidden;aspect-ratio:9/12;background:#000}
   .video .cp img{width:100%;height:100%;object-fit:cover;opacity:.92}
@@ -139,6 +139,14 @@ body{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/20
   .segue a{display:flex;justify-content:space-between;text-decoration:none;color:var(--preto);font:700 14px Fredoka,system-ui;background:#fff;border-radius:12px;padding:9px 12px;border:2px solid var(--preto)}
   .dica{font-size:13px}
 }
+
+
+/* confianca */
+.confia{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:0 0 16px}
+.confia span{background:#fff;border-radius:14px;padding:9px 6px;text-align:center;font-size:12px;line-height:1.3;color:var(--cinza);box-shadow:0 4px 12px rgba(60,40,10,.05)}
+.confia b{color:var(--preto);font-family:Fredoka,system-ui}
+@media (min-width:700px){.confia{max-width:640px}.confia span{font-size:13.5px;padding:11px}}
+.painel.seguro ul{list-style:none;display:grid;gap:8px;font-size:13px;line-height:1.4;color:#3c3832}
 
 /* computador e tablet */
 @media (min-width:700px){
@@ -185,7 +193,16 @@ body{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/20
   </div>
   <div class="painel miou">
     <img src="img/miou.png" alt="">
-    <p><b>Dica do Miou:</b> água longe da comida. Pro gato, água pertinho da comida parece água suja.</p>
+    <p id="dica"><b>Dica do Miou:</b> água longe da comida. Pro gato, água pertinho da comida parece água suja.</p>
+  </div>
+  <div class="painel seguro">
+    <h4><b>COMPRA SEGURA</b> 🔒</h4>
+    <ul>
+      <li>🛒 Você compra <b>direto na Shopee</b>, no app ou no site dela.</li>
+      <li>💳 O pagamento é feito <b>na Shopee</b>. O Miou não vê nem recebe seus dados.</li>
+      <li>📦 Entrega, troca e garantia são da Shopee e da loja.</li>
+      <li>✅ Com a Garantia Shopee, o vendedor só recebe depois que o pedido chega.</li>
+    </ul>
   </div>
 </aside>
 <aside class="lado dir" aria-label="Miou nas redes">
@@ -216,6 +233,12 @@ body{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/20
 
   <div class="aviso">🐾 Links de afiliado: posso ganhar comissão se você comprar, sem custo extra pra você. Preço muda todo dia: confira na loja.</div>
 
+  <div class="confia">
+    <span>🛒 Compra feita<br><b>na Shopee</b></span>
+    <span>💳 Pagamento<br><b>pela Shopee</b></span>
+    <span>📦 Entrega e garantia<br><b>da loja</b></span>
+  </div>
+
   <nav class="chips" id="chips"></nav>
   <main class="lista" id="lista"></main>
 
@@ -232,7 +255,7 @@ body{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/20
   </footer>
 </div>
 
-<script src="produtos.js"></script>
+<script src="produtos.js?v=20261209"></script>
 <script>
 const G = Object.fromEntries(GRUPOS.map(g => [g.id, g]));
 let filtro = "todos";
@@ -335,7 +358,10 @@ function lados() {
   if (v) document.getElementById("video").outerHTML =
     `<a class="video" href="${v.url}" target="_blank" rel="noopener"><div class="cp"><img src="${v.capa}" alt=""><span>▶</span></div><h5>${v.titulo}</h5></a>`;
   document.getElementById("segue").innerHTML = REDES.map(r => `<a href="${r.url}" target="_blank" rel="noopener">${r.nome}<span>›</span></a>`).join("");
-  const F = window.CURIOSIDADES || [], f = document.getElementById("fato"), nav = document.getElementById("fatonav");
+  const D = window.DICAS || [], d = document.getElementById("dica");
+  if (D.length) { let j = 0; setInterval(() => { d.style.opacity = 0; setTimeout(() => { j = (j + 1) % D.length; d.innerHTML = `<b>Dica do Miou:</b> ${D[j]}`; d.style.opacity = 1; }, 350); }, 9000); }
+  const F = (window.CURIOSIDADES && CURIOSIDADES.length) ? CURIOSIDADES : ["Gato dorme de 12 a 16 horas por dia. Não é preguiça: é economia de energia de caçador."],
+        f = document.getElementById("fato"), nav = document.getElementById("fatonav");
   if (!F.length) return;
   let k = Math.floor(Math.random() * F.length);
   const mostra = () => { f.textContent = F[k]; nav.innerHTML = F.map((_, i) => `<i class="${i === k ? "on" : ""}"></i>`).join(""); };

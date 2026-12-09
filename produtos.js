@@ -83,3 +83,11 @@ window.CURIOSIDADES = [
   "O bigode ajuda o gato a medir se cabe num espaço e a sentir o ar em volta.",
   "Gato gosta de caixa porque lugar apertado dá sensação de segurança.",
 ];
+window.DICAS = [
+  "Água longe da comida. Pro gato, água pertinho da comida parece água suja.",
+  "Troca a água todo dia. Gato bem hidratado é gato com rim saudável.",
+  "Uma caixa de areia por gato, e mais uma. Assim ninguém briga pelo banheiro.",
+  "Arranhador perto do sofá. Gato arranha onde quer marcar território, não onde você quer.",
+  "Brinca 10 minutos antes de dormir. Gato cansado não acorda você de madrugada.",
+  "Escova o pelo na troca de estação. Menos pelo no sofá e menos bola de pelo.",
+];
