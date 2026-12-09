@@ -110,6 +110,36 @@ footer img{width:34px;opacity:.85;margin-bottom:6px}
   .seta{display:block}
 }
 
+
+/* patinhas no fundo */
+body{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240' viewBox='0 0 240 240'%3E%3Cg opacity='.05'%3E%3Cg transform='translate(18 20) rotate(-18 20 20)'%3E%3Cg fill='%230B0B0B'%3E%3Cellipse cx='20' cy='26' rx='8' ry='7'/%3E%3Ccircle cx='10' cy='15' r='3.4'/%3E%3Ccircle cx='16.5' cy='10' r='3.4'/%3E%3Ccircle cx='23.5' cy='10' r='3.4'/%3E%3Ccircle cx='30' cy='15' r='3.4'/%3E%3C/g%3E%3C/g%3E%3Cg transform='translate(150 60) rotate(22 20 20) scale(.8)'%3E%3Cg fill='%230B0B0B'%3E%3Cellipse cx='20' cy='26' rx='8' ry='7'/%3E%3Ccircle cx='10' cy='15' r='3.4'/%3E%3Ccircle cx='16.5' cy='10' r='3.4'/%3E%3Ccircle cx='23.5' cy='10' r='3.4'/%3E%3Ccircle cx='30' cy='15' r='3.4'/%3E%3C/g%3E%3C/g%3E%3Cg transform='translate(70 150) rotate(-35 20 20) scale(.9)'%3E%3Cg fill='%230B0B0B'%3E%3Cellipse cx='20' cy='26' rx='8' ry='7'/%3E%3Ccircle cx='10' cy='15' r='3.4'/%3E%3Ccircle cx='16.5' cy='10' r='3.4'/%3E%3Ccircle cx='23.5' cy='10' r='3.4'/%3E%3Ccircle cx='30' cy='15' r='3.4'/%3E%3C/g%3E%3C/g%3E%3Cg transform='translate(185 175) rotate(10 20 20) scale(.7)'%3E%3Cg fill='%230B0B0B'%3E%3Cellipse cx='20' cy='26' rx='8' ry='7'/%3E%3Ccircle cx='10' cy='15' r='3.4'/%3E%3Ccircle cx='16.5' cy='10' r='3.4'/%3E%3Ccircle cx='23.5' cy='10' r='3.4'/%3E%3Ccircle cx='30' cy='15' r='3.4'/%3E%3C/g%3E%3C/g%3E%3C/g%3E%3C/svg%3E");background-attachment:fixed}
+/* paineis das laterais (tela larga) */
+.lado{display:none}
+@media (min-width:1640px){
+  .lado{display:flex;flex-direction:column;gap:14px;position:fixed;top:120px;width:215px;z-index:3}
+  .lado.esq{left:calc(50% - 580px - 250px)}
+  .lado.dir{right:calc(50% - 580px - 250px)}
+  .painel{border-radius:22px;padding:16px;background:linear-gradient(150deg,rgba(255,255,255,.75),rgba(255,255,255,.4));
+    border:1px solid rgba(255,255,255,.85);box-shadow:0 10px 28px rgba(60,40,10,.1);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+  .painel h4{font:700 15px Fredoka,system-ui;display:flex;align-items:center;gap:7px;margin-bottom:8px}
+  .painel h4 b{background:var(--amarelo);border-radius:999px;padding:2px 9px;font-size:12px}
+  .painel p{font-size:14px;line-height:1.45;color:#3c3832;min-height:82px;transition:opacity .35s}
+  .painel .nav{display:flex;gap:5px;margin-top:10px}
+  .painel .nav i{width:6px;height:6px;border-radius:6px;background:rgba(11,11,11,.2)}
+  .painel .nav i.on{width:16px;background:var(--preto)}
+  .painel.miou{text-align:center;padding-top:6px}
+  .painel.miou img{width:92px;margin:-34px auto 2px;display:block;filter:drop-shadow(0 6px 8px rgba(0,0,0,.15))}
+  .painel.miou p{min-height:0;font-size:13.5px}
+  .video{display:block;text-decoration:none;color:var(--preto)}
+  .video .cp{position:relative;border-radius:14px;overflow:hidden;aspect-ratio:9/12;background:#000}
+  .video .cp img{width:100%;height:100%;object-fit:cover;opacity:.92}
+  .video .cp span{position:absolute;inset:0;display:grid;place-items:center;font-size:34px;color:#fff;text-shadow:0 2px 10px rgba(0,0,0,.5)}
+  .video h5{font:700 14px/1.2 Fredoka,system-ui;margin-top:8px}
+  .segue{display:grid;gap:7px}
+  .segue a{display:flex;justify-content:space-between;text-decoration:none;color:var(--preto);font:700 14px Fredoka,system-ui;background:#fff;border-radius:12px;padding:9px 12px;border:2px solid var(--preto)}
+  .dica{font-size:13px}
+}
+
 /* computador e tablet */
 @media (min-width:700px){
   .wrap{max-width:1160px;padding:0 36px 56px}
@@ -147,6 +177,27 @@ footer img{width:34px;opacity:.85;margin-bottom:6px}
 </style>
 </head>
 <body>
+<aside class="lado esq" aria-label="Curiosidades">
+  <div class="painel">
+    <h4><b>VOCÊ SABIA?</b> 🐾</h4>
+    <p id="fato"></p>
+    <div class="nav" id="fatonav"></div>
+  </div>
+  <div class="painel miou">
+    <img src="img/miou.png" alt="">
+    <p><b>Dica do Miou:</b> água longe da comida. Pro gato, água pertinho da comida parece água suja.</p>
+  </div>
+</aside>
+<aside class="lado dir" aria-label="Miou nas redes">
+  <div class="painel">
+    <h4><b>NOVO</b> no canal 🎬</h4>
+    <a class="video" id="video" target="_blank" rel="noopener"></a>
+  </div>
+  <div class="painel">
+    <h4>Segue o Miou 🐈‍⬛</h4>
+    <div class="segue" id="segue"></div>
+  </div>
+</aside>
 <div class="wrap">
   <header>
     <div class="txt">
@@ -279,6 +330,19 @@ function esteira() {
   });
   e.addEventListener("click", ev => { if (moveu) { ev.preventDefault(); moveu = false; } }, true);
 }
+function lados() {
+  const v = window.ULTIMO_VIDEO;
+  if (v) document.getElementById("video").outerHTML =
+    `<a class="video" href="${v.url}" target="_blank" rel="noopener"><div class="cp"><img src="${v.capa}" alt=""><span>▶</span></div><h5>${v.titulo}</h5></a>`;
+  document.getElementById("segue").innerHTML = REDES.map(r => `<a href="${r.url}" target="_blank" rel="noopener">${r.nome}<span>›</span></a>`).join("");
+  const F = window.CURIOSIDADES || [], f = document.getElementById("fato"), nav = document.getElementById("fatonav");
+  if (!F.length) return;
+  let k = Math.floor(Math.random() * F.length);
+  const mostra = () => { f.textContent = F[k]; nav.innerHTML = F.map((_, i) => `<i class="${i === k ? "on" : ""}"></i>`).join(""); };
+  mostra();
+  setInterval(() => { f.style.opacity = 0; setTimeout(() => { k = (k + 1) % F.length; mostra(); f.style.opacity = 1; }, 350); }, 8000);
+}
+lados();
 esteira();
 render();
 </script>

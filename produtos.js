@@ -67,3 +67,19 @@ window.REDES = [
   { nome: "Instagram", url: "https://www.instagram.com/mioubr" },
   { nome: "YouTube",   url: "https://www.youtube.com/@mioubr" },
 ];
+
+// Painéis das laterais (só em tela larga de computador)
+window.ULTIMO_VIDEO = {
+  titulo: "Por que o gato prefere a água da torneira?",
+  url: "https://www.youtube.com/shorts/864_QfK9aP8",
+  capa: "https://i.ytimg.com/vi/864_QfK9aP8/hqdefault.jpg"
+};
+window.CURIOSIDADES = [
+  "Gato dorme de 12 a 16 horas por dia. Não é preguiça: é economia de energia de caçador.",
+  "Muito gato prefere água correndo: no instinto, água parada pode estar estragada.",
+  "Gato não sente gosto doce. O paladar dele não tem o receptor do açúcar.",
+  "Piscar devagar olhando pro gato é um jeito de dizer \"eu confio em você\".",
+  "Gato adulto quase não mia pra outro gato. O miado é a língua que ele usa com a gente.",
+  "O bigode ajuda o gato a medir se cabe num espaço e a sentir o ar em volta.",
+  "Gato gosta de caixa porque lugar apertado dá sensação de segurança.",
+];
